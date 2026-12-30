@@ -33,7 +33,7 @@ router = APIRouter(
 def _get_profile(connection: ConnectionDep, idol_number: int) -> dict[str, Any]:
     profile = idol_service.find_idol(connection, idol_number)
     if profile is None:
-        raise HTTPException(status_code=400, detail="아이돌을 찾을 수 없습니다.")
+        raise HTTPException(status_code=404, detail="아이돌을 찾을 수 없습니다.")
     return profile
 
 
