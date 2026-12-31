@@ -132,6 +132,9 @@ def generate_photo(profile_name: str, appearance: str, scene: str) -> Path:
                 "--json",
                 "-",
             ]
+            creation_flags = 0
+            if sys.platform == "win32":
+                creation_flags = subprocess.CREATE_NO_WINDOW
             with subprocess.Popen(
                 command,
                 stdin=subprocess.PIPE,
@@ -142,7 +145,7 @@ def generate_photo(profile_name: str, appearance: str, scene: str) -> Path:
                 shell=False,
                 env=env,
                 start_new_session=sys.platform != "win32",
-                creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0,
+                creationflags=creation_flags,
             ) as process:
                 try:
                     events, _ = process.communicate(prompt, timeout=PHOTO_TIMEOUT)

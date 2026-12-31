@@ -90,8 +90,8 @@ idol-chatbot/
 
 ### 새 GitHub 저장소에 올리기
 
-- [ ] GitHub 에서 `idol-chatbot` 저장소를 README 없이 빈 채로 만들기. **Public** 으로 만듭니다. 무료 요금제에서는 Public 저장소에만 main 보호 규칙이 적용됩니다
-- [ ] 터미널의 `idol-chatbot` 폴더에서 저장소를 잇고 파일 고르기. `사용자이름` 은 내 GitHub 사용자 이름입니다
+- [v] GitHub 에서 `idol-chatbot` 저장소를 README 없이 빈 채로 만들기. **Public** 으로 만듭니다. 무료 요금제에서는 Public 저장소에만 main 보호 규칙이 적용됩니다
+- [v] 터미널의 `idol-chatbot` 폴더에서 저장소를 잇고 파일 고르기. `사용자이름` 은 내 GitHub 사용자 이름입니다
 
   ```bash
   git init
@@ -101,7 +101,7 @@ idol-chatbot/
   git status
   ```
 
-- [ ] 목록에 `.env`, `idol.db`, `photos/` 가 없는지 본 뒤 올리고, 작업할 새 브랜치 만들기
+- [v] 목록에 `.env`, `idol.db`, `photos/` 가 없는지 본 뒤 올리고, 작업할 새 브랜치 만들기
 
   ```bash
   git commit -m "버추얼 아이돌 챗봇 시작"
@@ -130,13 +130,13 @@ idol-chatbot/
 
 **목표:** 무엇을 어떤 입력으로 확인할지 정해 `docs/test-plan.md` 에 표로 저장합니다.
 
-- [ ] Codex 에게 테스트 설계 요청하기
+- [v] Codex 에게 테스트 설계 요청하기
   ```text
   이 챗봇의 대화 API 에 pytest 테스트를 붙이려고 해. README.md 01절의 "필수 확인 항목" 표와 docs/api-spec.md 의 대화 API 명세를 읽고, 테스트 설계를 표로 추천해 줘.
   항목마다 테스트 종류(단위, 통합, API 테스트 가운데 하나), 준비할 것, 보내는 요청, 기대하는 결과, 이 테스트가 찾아낼 문제를 적어 줘.
   "필수 확인 항목" 표에 없는 규칙 가운데 틀리면 팬이 피해를 보는 것도 app 폴더의 코드에서 세 개 찾아, 이유와 함께 다른 표로 보여 줘. 코드는 아직 만들지 마
   ```
-- [ ] 아래 질문으로 직접 검토하기
+- [v] 아래 질문으로 직접 검토하기
 
   | 검토할 것 | 스스로 답할 질문 |
   |---|---|
@@ -148,32 +148,32 @@ idol-chatbot/
 
   단위 테스트는 작은 기능 하나만 따로 실행해 확인하고, 통합 테스트는 여러 기능을 연결해 실행한 결과를 확인합니다. API 테스트는 통합 테스트의 한 종류로, API 에 요청을 보내 상태 코드와 응답 내용을 확인합니다.
 
-- [ ] 추천받은 추가 항목 가운데 하나 이상을 스스로 고르고, 이유를 "기술적 의사결정"에 적기
-- [ ] Codex 에게 테스트 설계 저장 요청하기
+- [v] 추천받은 추가 항목 가운데 하나 이상을 스스로 고르고, 이유를 "기술적 의사결정"에 적기
+- [v] Codex 에게 테스트 설계 저장 요청하기
   ```text
   추천해 준 테스트 설계를 검토했어. 추가 항목은 (고른 항목)으로 정했어. (뺄 항목이나 고칠 내용)도 반영해서, 필수 확인 항목과 함께 docs/test-plan.md 에 표 하나로 저장해 줘
   ```
-- [ ] commit
+- [v] commit
 
 ### 2단계 테스트 코드
 
 **목표:** 설계한 테스트를 `tests/` 에 만들고, 코드가 틀렸을 때 테스트가 실패하는지 확인합니다.
 
-- [ ] Codex 에게 상세 설계 요청하기
+- [v] Codex 에게 상세 설계 요청하기
   ```text
   docs/test-plan.md 의 테스트를 만들고 싶어. API 키와 Codex 없이 실행되고, 내 idol.db 와 photos 폴더를 바꾸지 않고, 어느 날짜에 실행해도 결과가 같아야 해.
   app 폴더에서 모델 호출, DB 연결, 이미지 생성, 현재 시각 확인을 하는 파일과 함수를 찾아 주고, 테스트할 때 각각 무엇으로 대신하면 좋을지 표로 추천해 줘.
   401, 404, 422 로 거절된 요청에서 모델 호출이 0번인지, 대화가 끝난 뒤 팬의 메시지와 아이돌의 답이 DB 에 저장됐는지 테스트 코드로 확인하려고 해. 확인하는 방법을 두 개씩 장단점과 함께 보여 줘. 코드는 아직 만들지 마
   ```
-- [ ] 추천을 읽고 알아보기: FastAPI 의 `dependency_overrides`, pytest 의 `tmp_path` 와 `monkeypatch` 가 하는 일
-- [ ] 거절된 요청의 모델 호출이 0번인지, 메시지와 답이 DB 에 저장됐는지 확인할 방법을 스스로 정하고, 이유를 "기술적 의사결정"에 적기
-- [ ] Codex 에게 구현 계획 요청하기
+- [v] 추천을 읽고 알아보기: FastAPI 의 `dependency_overrides`, pytest 의 `tmp_path` 와 `monkeypatch` 가 하는 일
+- [v] 거절된 요청의 모델 호출이 0번인지, 메시지와 답이 DB 에 저장됐는지 확인할 방법을 스스로 정하고, 이유를 "기술적 의사결정"에 적기
+- [v] Codex 에게 구현 계획 요청하기
   ```text
   거절된 요청의 모델 호출이 0번인지는 (정한 방법)으로, 팬의 메시지와 아이돌의 답이 DB 에 저장됐는지는 (정한 방법)으로 확인할게. 모델, DB, 이미지 생성, 현재 시각은 추천대로 대신할게.
   docs/test-plan.md 의 모든 항목을 tests 폴더에 테스트로 만드는 구현 계획을 보여 줘. 여러 테스트가 함께 쓰는 DB 와 모델은 fixture 로 만들고, 입력만 다른 테스트는 parametrize 로 묶고 싶어
   ```
-- [ ] 계획이 내가 정한 것과 같은지 읽어 보고, 승인한 뒤 구현하기
-- [ ] 터미널의 `idol-chatbot` 폴더에서 아래 네 명령을 직접 실행해 모두 통과하는지 보기
+- [v] 계획이 내가 정한 것과 같은지 읽어 보고, 승인한 뒤 구현하기
+- [v] 터미널의 `idol-chatbot` 폴더에서 아래 네 명령을 직접 실행해 모두 통과하는지 보기
 
   ```bash
   uv run ruff check --fix
@@ -182,23 +182,23 @@ idol-chatbot/
   uv run pytest -v
   ```
 
-- [ ] `git status` 로 바뀐 파일을 보기. `app/` 이 바뀌었으면 Codex 에게 이유를 묻습니다. 지금 코드가 01절의 필수 확인 항목과 다르게 동작해 고친 것이면 그대로 둡니다
-- [ ] 폴더에 `idol.db` 가 새로 생기지 않았는지 보기. 생겼으면 임시 DB 를 쓰지 않은 것이므로 Codex 에게 알려 고칩니다
-- [ ] `app/` 에서 한 곳을 골라 일부러 틀리게 바꾸고(예: 없는 아이돌일 때의 404 를 400 으로) `uv run pytest` 실행하기. 실패한 테스트를 "틀린 코드를 찾은 결과"에 적고, 바꾼 코드를 되돌립니다. 테스트가 모두 통과하면 그 문제를 찾는 테스트를 더합니다
-- [ ] commit
+- [v] `git status` 로 바뀐 파일을 보기. `app/` 이 바뀌었으면 Codex 에게 이유를 묻습니다. 지금 코드가 01절의 필수 확인 항목과 다르게 동작해 고친 것이면 그대로 둡니다
+- [v] 폴더에 `idol.db` 가 새로 생기지 않았는지 보기. 생겼으면 임시 DB 를 쓰지 않은 것이므로 Codex 에게 알려 고칩니다
+- [v] `app/` 에서 한 곳을 골라 일부러 틀리게 바꾸고(예: 없는 아이돌일 때의 404 를 400 으로) `uv run pytest` 실행하기. 실패한 테스트를 "틀린 코드를 찾은 결과"에 적고, 바꾼 코드를 되돌립니다. 테스트가 모두 통과하면 그 문제를 찾는 테스트를 더합니다
+- [v] commit
 
 ### 3단계 CI
 
 **목표:** 챗봇을 검사하는 워크플로를 처음부터 설계해 만들고, PR 의 검사가 하나라도 실패하면 병합이 막히게 합니다.
 
-- [ ] Codex 에게 내 워크플로 설계를 설명하고 보완할 점 묻기
+- [v] Codex 에게 내 워크플로 설계를 설명하고 보완할 점 묻기
   ```text
   이 버추얼 아이돌 챗봇을 GitHub Actions 로 검사하는 CI 워크플로를 처음부터 만들고 싶어.
   PR 을 열거나 PR 에 새 commit 을 올릴 때, 그리고 main 에 push 할 때 실행하려고 해. 린트, 포맷, 타입 검사, 테스트를 차례로 확인하고, 하나라도 실패하면 PR 을 병합할 수 없어야 해.
   이 설계에 부족한 점이나 보완할 점이 있는지 이유와 함께 알려 줘. 파일은 아직 만들지 마
   ```
-- [ ] 답을 읽고 알아보기: 모르는 용어와 `paths` 가 하는 일
-- [ ] 아래 질문으로 직접 검토하기
+- [v] 답을 읽고 알아보기: 모르는 용어와 `paths` 가 하는 일
+- [v] 아래 질문으로 직접 검토하기
 
   | 검토할 것 | 스스로 답할 질문 |
   |---|---|
@@ -207,13 +207,13 @@ idol-chatbot/
   | 준비 | 저장소의 코드를 받고 의존성을 설치한 뒤에 검사하는가? API 키 없이 실행되는가? |
   | 검사 | 네 검사가 모두 있는가? 파일을 고치지 않고 확인만 하는가? |
 
-- [ ] 보완할 점 가운데 반영할 항목을 스스로 고르고, 이유를 "기술적 의사결정"에 적기
-- [ ] Codex 에게 워크플로 만들기 요청하기. 반영할 항목이 없으면 첫 문장을 "내 설계대로 할게" 로 바꿉니다
+- [v] 보완할 점 가운데 반영할 항목을 스스로 고르고, 이유를 "기술적 의사결정"에 적기
+- [v] Codex 에게 워크플로 만들기 요청하기. 반영할 항목이 없으면 첫 문장을 "내 설계대로 할게" 로 바꿉니다
   ```text
   보완할 점 가운데 (고른 항목)을 내 설계에 더할게. .github/workflows 폴더에 만들 워크플로를 먼저 보여 주고, 내가 승인하면 파일을 만들어 줘
   ```
-- [ ] 만들 내용이 내가 정한 설계와 같은지 읽어 보고 승인하기
-- [ ] `git status` 로 새 워크플로 파일이 있는지 본 뒤, commit 하고 push 하기
+- [v] 만들 내용이 내가 정한 설계와 같은지 읽어 보고 승인하기
+- [v] `git status` 로 새 워크플로 파일이 있는지 본 뒤, commit 하고 push 하기
 
   ```bash
   git status
@@ -222,10 +222,10 @@ idol-chatbot/
   git push -u origin test-ci
   ```
 
-- [ ] GitHub 의 `idol-chatbot` 저장소에 접속해 **Compare & pull request** 를 누르고 **Create pull request** 를 눌러 PR 열기
-- [ ] PR 화면 아래에서 검사가 통과하는지 보기. 실패하면 검사를 눌러 로그의 오류를 읽고, Codex 에게 보내 고친 뒤 다시 push 합니다. `Unable to resolve action` 은 워크플로에 적은 액션의 버전이 없다는 뜻입니다. 그 액션의 GitHub 저장소에서 **Releases** 를 열어 실제로 있는 버전을 찾아 Codex 에게 알려 줍니다
-- [ ] 검사를 눌러 로그를 열고, `uv run pytest` 를 실행한 step 에서 통과한 테스트 수가 내 컴퓨터에서 실행했을 때와 같은지 보기
-- [ ] 저장소의 **Settings** 를 열고 왼쪽 메뉴의 **Rulesets** 에서 **New ruleset**, **New branch ruleset** 을 차례로 눌러, 아래처럼 정한 뒤 **Create** 누르기
+- [v] GitHub 의 `idol-chatbot` 저장소에 접속해 **Compare & pull request** 를 누르고 **Create pull request** 를 눌러 PR 열기
+- [v] PR 화면 아래에서 검사가 통과하는지 보기. 실패하면 검사를 눌러 로그의 오류를 읽고, Codex 에게 보내 고친 뒤 다시 push 합니다. `Unable to resolve action` 은 워크플로에 적은 액션의 버전이 없다는 뜻입니다. 그 액션의 GitHub 저장소에서 **Releases** 를 열어 실제로 있는 버전을 찾아 Codex 에게 알려 줍니다
+- [v] 검사를 눌러 로그를 열고, `uv run pytest` 를 실행한 step 에서 통과한 테스트 수가 내 컴퓨터에서 실행했을 때와 같은지 보기
+- [v] 저장소의 **Settings** 를 열고 왼쪽 메뉴의 **Rulesets** 에서 **New ruleset**, **New branch ruleset** 을 차례로 눌러, 아래처럼 정한 뒤 **Create** 누르기
 
   | 항목 | 정할 값 |
   |---|---|
@@ -235,7 +235,7 @@ idol-chatbot/
   | **Require a pull request before merging** | 켜기. **Required approvals** 는 0 |
   | **Require status checks to pass** | 켜고 **Add checks** 에서 방금 PR 에서 실행된 검사 고르기. 목록에는 Codex 가 정한 job 의 이름이 나옵니다 |
 
-- [ ] 2단계에서 틀리게 바꿔 본 코드를 다시 똑같이 바꾸고 commit 해 push 하기
+- [v] 2단계에서 틀리게 바꿔 본 코드를 다시 똑같이 바꾸고 commit 해 push 하기
 
   ```bash
   git add .
@@ -243,9 +243,9 @@ idol-chatbot/
   git push
   ```
 
-- [ ] PR 에서 검사가 실패하고 병합할 수 없는 화면을 캡처해 `outputs/` 에 저장하기
-- [ ] 실패한 로그를 읽고, 내 컴퓨터에서 `uv run pytest` 로 같은 실패를 확인한 뒤, 틀리게 바꾼 코드를 되돌리고 commit 해 push 하기
-- [ ] 검사가 통과한 화면을 캡처해 `outputs/` 에 저장하고, 05절의 기록과 06절의 확인까지 commit 해 push 하기
+- [v] PR 에서 검사가 실패하고 병합할 수 없는 화면을 캡처해 `outputs/` 에 저장하기
+- [v] 실패한 로그를 읽고, 내 컴퓨터에서 `uv run pytest` 로 같은 실패를 확인한 뒤, 틀리게 바꾼 코드를 되돌리고 commit 해 push 하기
+- [v] 검사가 통과한 화면을 캡처해 `outputs/` 에 저장하고, 05절의 기록과 06절의 확인까지 commit 해 push 하기
 - [ ] PR 을 병합하고, 저장소의 **Actions** 탭에서 main 에서 새로 실행된 검사도 통과하는지 보기
 - [ ] 터미널에서 `git switch main`, `git pull` 로 병합된 main 받기
 
@@ -289,26 +289,34 @@ idol-chatbot/
 
 ### 1단계 테스트 설계
 - 최종 설계: [docs/test-plan.md](docs/test-plan.md)
-- 추가로 고른 항목과 이유:
-- 직접 검토해 고치거나 뺀 것:
+- 추가로 고른 항목과 이유: 팬 A에게 답할 때 모델이 팬 B의 대화를 참고하는지도 확인하기로 했다. 대화 기록 화면에 내 글만 보여도, 모델이 다른 팬의 이전 대화를 받으면 그 팬의 사연이 내 답변에 섞일 수 있기 때문이다.
+- 직접 검토해 고치거나 뺀 것: 필수 항목은 모두 유지했다. 팬별 기록 조회는 API 테스트로 확인하고, 답변을 만들 때 참고하는 대화는 통합 테스트로 확인한다. 같은 아이돌과 대화한 두 팬의 문답을 다르게 저장해 두고, 팬 A가 다시 말을 걸면 모의 모델에 A의 이전 문답과 새 질문만 들어오는지 본다. [이전 대화를 불러오는 코드](app/db/chat_store.py)
 
 ### 2단계 테스트 코드
-- 모델, DB, 이미지 생성, 현재 시각을 테스트에서 대신한 방법:
-- 거절된 요청의 모델 호출이 0번인지 확인한 방법과 이유:
-- 메시지와 답이 DB 에 저장됐는지 확인한 방법과 이유:
-- 추천에서 알아본 것과 내 의견:
+
+- **테스트 환경** · API 키와 Codex 없이 실행하려고 정해 둔 답을 주는 모의 모델을 사용했다. 테스트마다 임시 SQLite 파일을 만들고 사진 요청에는 준비된 PNG를 임시 폴더에 복사한다. 대화와 로그인에 쓰는 시각은 한국 시각 2026년 4월 1일 오후 2시로 고정했다. [공통 테스트 환경](tests/conftest.py)
+- **거절된 요청** · 오류 코드만 보면 서버가 AI를 먼저 불렀는지 알 수 없다. 그래서 일반·실시간 API에서 401, 404, 422를 받을 때마다 모의 모델의 호출 기록이 비어 있는지도 확인했다. 정상 인사에서는 기록이 남아 호출을 셀 수 있다는 것도 확인했다. [호출을 기록하는 모델](tests/fakes.py)
+- **대화 저장** · 응답을 끝까지 받은 뒤 별도 연결로 임시 DB를 열었다. 팬의 질문과 아이돌의 전체 답이 한 건으로 저장됐는지 확인했다. 실시간 대화는 팬이 받은 글 조각을 순서대로 이어 붙인 값과 저장된 답을 비교했다. [대화 테스트](tests/test_chats.py)
+- **팬별 대화 분리** · 팬 A와 B가 같은 아이돌과 대화한 뒤 각자의 토큰으로 조회 API를 호출해 자기 문답만 보이는지 확인했다. 화면에 보이는 기록과 모델에 전달되는 기록은 서로 다른 경로라서, A에게 답할 때 모델이 받은 메시지에도 B의 문답이 섞이지 않았는지 따로 확인했다.
+
+404를 복원한 뒤 `uv run pytest -v` 결과는 `13 passed`였다. Ruff 검사가 통과했고, mypy는 앱 파일 37개에서 오류 0개를 보고했다.
 
 ### 틀린 코드를 찾은 결과
 
 | 틀리게 바꾼 곳 | 실패한 테스트 | 기대한 값과 실제 값 |
 |---|---|---|
-| | | |
+| `app/api/chats.py`의 `_get_profile`에서 없는 아이돌의 404를 400으로 변경 | `test_rejected_request[missing-idol-normal]`, `test_rejected_request[missing-idol-stream]` | 두 요청 모두 기대값 404, 실제값 400으로 실패. 확인 후 404로 복원했다. |
 
 ### 3단계 CI
-- 정한 워크플로 설계와 이유:
-- PR 주소:
-- 실패한 step 과 로그에서 찾은 줄:
-- 고친 방법:
+
+- **실행 시점** · `main`으로 보내는 PR을 열거나 다시 열 때, 그 PR에 새 커밋을 올릴 때, 그리고 `main`에 푸시할 때 검사하기로 했다. `README.md`만 고친 PR에서도 필수 검사 결과를 받을 수 있도록 `paths` 필터는 생략한다. [GitHub의 필수 검사 안내](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks#handling-skipped-but-required-checks)
+- **실행 환경** · 저장소 코드를 받은 뒤 uv와 프로젝트의 Python 3.12를 준비하고, `uv sync --locked`로 로컬과 같은 버전의 패키지를 설치한다. 테스트는 2단계에서 만든 모의 모델과 임시 DB를 사용하므로 API 키 없이 실행한다.
+- **검사 순서** · `chatbot-checks`라는 작업 하나에 린트(`uv run ruff check`), 포맷(`uv run ruff format --check`), 타입(`uv run mypy app`), 테스트(`uv run pytest -v`)를 순서대로 둔다. 각 단계를 나누면 실패한 검사를 로그에서 바로 찾을 수 있다. CI에서는 올린 코드 그대로 검사하기 위해 린트의 자동 수정을 끄고 포맷도 확인만 한다.
+- **병합 조건** · 첫 PR에서 검사가 통과하면 `main` 보호 규칙을 활성화하고 PR과 `chatbot-checks` 통과를 필수로 지정한다. 그러면 네 단계 중 하나라도 실패한 커밋은 병합이 막힌다. 혼자 진행하는 과제라 필수 리뷰 승인 인원은 0명으로 둔다. [GitHub의 브랜치 보호 규칙](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-status-checks-to-pass-before-merging)
+
+- **PR 주소** · [#1 · test-ci → main](https://github.com/qkskekdud-beep/idol-chatbot/pull/1). 첫 통과 때 로컬과 PR 모두 13개 테스트가 통과했다. [첫 통과 로그](https://github.com/qkskekdud-beep/idol-chatbot/actions/runs/52725806502/job/163182685289)
+- **실패한 테스트** · 실험 커밋 `a7ce20a`에서 없는 아이돌의 응답을 400으로 바꿨다. `chatbot-checks`의 ‘테스트 실행’ 단계에서 `test_rejected_request[missing-idol-normal]`과 `test_rejected_request[missing-idol-stream]`이 모두 `assert 400 == 404`로 실패했다. 로컬과 PR에서 각각 2개 실패, 11개 통과였고, 필수 검사가 실패해 병합이 차단됐다. [실패 로그](https://github.com/qkskekdud-beep/idol-chatbot/actions/runs/52732516775/job/163205331657) · [병합 차단 화면](outputs/pr-1-chatbot-checks-blocked-a7ce20a.jpg)
+- **고친 방법** · `app/api/chats.py`의 `_get_profile`에서 없는 아이돌의 응답을 404로 복원했다. 로컬에서 13개가 모두 통과한 뒤 복원 커밋 `3c6d327`을 푸시했다. PR의 같은 단계에서도 `13 passed in 10.31s`를 확인했고 필수 검사가 통과했다. [복원 후 로그](https://github.com/qkskekdud-beep/idol-chatbot/actions/runs/52733567211/job/163208907749) · [통과 화면](outputs/pr-1-chatbot-checks-passed-3c6d327.png)
 
 ### 심화에서 한 것
 - 고른 심화:
@@ -319,10 +327,10 @@ idol-chatbot/
 
 마친 항목은 `[ ]` 안에 알파벳 `v`를 적어 `[v]`로 바꿉니다.
 
-- [ ] 테스트 설계가 `docs/test-plan.md` 에 있고, 표의 항목마다 테스트가 있습니다
-- [ ] 1~3단계의 기술적 의사결정과 틀린 코드를 찾은 결과를 내 말로 적었습니다
-- [ ] 테스트가 API 키와 Codex 없이 통과하고, `idol.db` 를 만들지 않습니다
-- [ ] PR 의 검사가 통과했고, 실패한 화면과 통과한 화면의 캡처가 `outputs/` 에 있습니다
-- [ ] `.env`, `idol.db`, `photos/` 를 GitHub 저장소에 올리지 않았습니다
+- [v] 테스트 설계가 `docs/test-plan.md` 에 있고, 표의 항목마다 테스트가 있습니다
+- [v] 1~3단계의 기술적 의사결정과 틀린 코드를 찾은 결과를 내 말로 적었습니다
+- [v] 테스트가 API 키와 Codex 없이 통과하고, `idol.db` 를 만들지 않습니다
+- [v] PR 의 검사가 통과했고, 실패한 화면과 통과한 화면의 캡처가 `outputs/` 에 있습니다
+- [v] `.env`, `idol.db`, `photos/` 를 GitHub 저장소에 올리지 않았습니다
 
 PR 을 병합한 뒤 내 `idol-chatbot` 저장소의 주소(예: `https://github.com/사용자이름/idol-chatbot`)를 플로우업 22차 과제에 제출합니다.
